@@ -20,25 +20,22 @@ void saveTree(t_arbre a, char *nom_fichier)
         return;
     }
 
-    if (a.pied == NULL)
+    if (a.pied != NULL)
     {
-        fclose(f);
-        return;
-    }
+        fprintf(f, "%.2f %.2f\n", a.pied->x, a.pied->y);
 
-    fprintf(f, "%.2f %.2f\n", a.pied->x, a.pied->y);
+        t_queue q = createEmptyQueue();
+        enqueue(&q, a.pied);
 
-    t_queue q = createEmptyQueue();
-    enqueue(&q, a.pied);
-
-    while (!isEmptyQueue(q))
-    {
-        t_rameau *pere = dequeue(&q);
-        for (int i = 0; i < pere->nb_fils; i++)
+        while (!isEmptyQueue(q))
         {
-            t_rameau *fils = pere->p_fils[i];
-            fprintf(f, "%d %d %d %.2f %.2f %d %d\n", fils->num, fils->saison, pere->num, fils->dir, fils->longueur, fils->gen, fils->etat);
-            enqueue(&q, fils);
+            t_rameau *pere = dequeue(&q);
+            for (int i = 0; i < pere->nb_fils; i++)
+            {
+                t_rameau *fils = pere->p_fils[i];
+                fprintf(f, "%d %d %d %.2f %.2f %d %d\n", fils->num, fils->saison, pere->num, fils->dir, fils->longueur, fils->gen, fils->etat);
+                enqueue(&q, fils);
+            }
         }
     }
 
