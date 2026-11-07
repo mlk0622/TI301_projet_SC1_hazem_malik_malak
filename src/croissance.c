@@ -59,23 +59,20 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison) {
     b->nb_fils = n;
     for (int i = 0; i < n; i++) {
         float dir = 0.0f;
-        float lg = 0.0f;
         if (i == 0) {
-            dir = b->dir + randomBetween(-10, 10);
-            lg = randomBetween(0.7, 1.3);
+            dir = b->dir + randomBetween(-10.0f, 10.0f);
         } else {
             int cote = randomInt(2);
-            float angle = randomBetween(30, 60);
-            lg = randomBetween(0.7, 1.3);
-
-            if (cote == 0) {
-                dir = b->dir - angle;
-            } else {
+            float angle = randomBetween(30.0f, 60.0f);
+            if (cote == 1) {
                 dir = b->dir + angle;
+            } else {
+                dir = b->dir - angle;
             }
         }
         dir = clampDirection(dir);
-        b->p_fils[i] = growBranch(a, b, dir, lg, saison);
+        float lg = randomBetween(0.7f, 1.3f);
+        b->p_fils[i] = growBranch(a, b, saison, dir, lg);
     }
     b->etat = BOIS;
 }
