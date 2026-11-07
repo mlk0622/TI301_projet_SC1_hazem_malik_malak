@@ -79,5 +79,31 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison) {
 
 
 void growTree(t_arbre *arbre, int nb_saisons) {
+    if (arbre == NULL || arbre->pied == NULL || nb_saisons <= 0) {
+        return;
+    }
 
+    t_queue f = createEmptyQueue();
+    enqueue(&f, arbre->pied);
+
+    for (int s = 1; s <= nb_saisons; s++) {
+        t_queue g = createEmptyQueue();
+        while (!isEmptyQueue(f)) {
+            t_rameau *b = dequeue(&f);
+            if (canGrow(95.0f)) {
+                int n = howManyBranches(70.0f, 25.0f);
+                growBud(arbre, b, n, s);
+                for (int i = 0; i < b->nb_fils; i++) {
+                    enqueue(&g, b->p_fils[i]);
+                }
+            } else {
+                enqueue(&g, b);
+            }
+        }
+        f = g;
+    }
+
+    while (!isEmptyQueue(f)) {
+        dequeue(&f);
+    }
 }
