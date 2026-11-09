@@ -4,6 +4,15 @@
 #include "arbre.h"
 #include <stdlib.h>
 
+int countBranches(t_rameau *r) {
+    if (r == NULL) return 0;
+    int total = 1;
+    for (int i = 0; i < r->nb_fils; i++) {
+        total += countBranches(r->p_fils[i]);
+    }
+    return total;
+}
+
 int computeHeight(t_rameau *r)
 {
     if (r == NULL)
