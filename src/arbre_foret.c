@@ -24,3 +24,23 @@ int computeHeight(t_rameau *r)
 
     return max_gen;
 }
+
+float computeXMin(t_rameau *r) {
+    if (r == NULL) return 0.0f;
+    float min_x = r->x;
+    for (int i = 0; i < r->nb_fils; i++) {
+        float x = computeXMin(r->p_fils[i]);
+        if (x < min_x) min_x = x;
+    }
+    return min_x;
+}
+
+float computeXMax(t_rameau *r) {
+    if (r == NULL) return 0.0f;
+    float max_x = r->x;
+    for (int i = 0; i < r->nb_fils; i++) {
+        float x = computeXMax(r->p_fils[i]);
+        if (x > max_x) max_x = x;
+    }
+    return max_x;
+}
