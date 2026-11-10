@@ -53,3 +53,13 @@ float computeXMax(t_rameau *r) {
     }
     return max_x;
 }
+
+int countBuds(t_rameau *r) {
+    if (r == NULL) return 0;
+    if (r->nb_fils == 0) return 1;
+    int total = 0;
+    for (int i = 0; i < r->nb_fils; i++) {
+        total += countBuds(r->p_fils[i]);
+    }
+    return total;
+}
