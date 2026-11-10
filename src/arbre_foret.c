@@ -87,3 +87,12 @@ t_arbre_foret createForestTree(int id, float x, float y, int seed) {
     a.tronque = 0;
     return a;
 }
+
+void freeForestTree(t_arbre_foret *a) {
+    if (a == NULL) return;
+    while (!isEmptyQueue(a->step.queue)) {
+        dequeue(&a->step.queue);
+    }
+    freeBranches(a->step.arbre.pied);
+    a->step.arbre.pied = NULL;
+}
