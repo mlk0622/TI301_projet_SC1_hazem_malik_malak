@@ -63,3 +63,14 @@ int countBuds(t_rameau *r) {
     }
     return total;
 }
+
+void freeBranches(t_rameau *r) {
+    if (r == NULL) return;
+    for (int i = 0; i < r->nb_fils; i++) {
+        freeBranches(r->p_fils[i]);
+    }
+    if (r->p_fils != NULL) {
+        free(r->p_fils);
+    }
+    free(r);
+}
