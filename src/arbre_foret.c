@@ -97,18 +97,6 @@ void freeForestTree(t_arbre_foret *a) {
     a->step.arbre.pied = NULL;
 }
 
-int howManyBranchesInLight(double lumiere) {
-    if (lumiere >= 0.7) {
-        float table[3] = {70.0f, 25.0f, 5.0f};
-        return drawFromTable(table, 3) + 1;
-    } else if (lumiere >= 0.4) {
-        float table[3] = {85.0f, 15.0f, 0.0f};
-        return drawFromTable(table, 3) + 1;
-    } else {
-        float table[3] = {100.0f, 0.0f, 0.0f};
-        return drawFromTable(table, 3) + 1;
-    }
-}
 void growSeason(t_arbre_foret *a, double lumiere) {
     if (a == NULL || a->tronque) return;
     t_queue g = createEmptyQueue();
@@ -151,21 +139,4 @@ void growSeason(t_arbre_foret *a, double lumiere) {
         }
     }
     a->step.queue = g;
-
-    void computeLight(t_foret *f) {
-        if (f == NULL) return;
-        for (int c = 0; c < f->C; c++) {
-            double current_light = 1.0;
-            for (int r = f->HMAX - 1; r >= 0; r--) {
-                f->lumiere[r][c] = current_light;
-                int n = f->occupation[r][c];
-                for (int k = 0; k < n; k++) current_light *= (1.0 - f->A);
-            }
-        }
-    }
-
-    double getLight(t_foret *f, t_rameau *r) {
-        if (f == NULL || r == NULL) return 1.0;
-        return f->lumiere[rowOf(f, r->y)][columnOf(f, r->x)];
-    }
 }

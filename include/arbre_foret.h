@@ -6,7 +6,7 @@
 #include "arbre.h"
 #include "croissance_step.h"
 
-typedef struct s_arbre_step {
+typedef struct s_arbre_foret {
     t_arbre_step step;  // l'arbre, sa file de bourgeons et sa saison (partie 1, étape 3)
     int id;             // numéro de l'arbre dans la fo^ret
     int hauteur;        // génération maximale de ses rameaux
@@ -28,8 +28,5 @@ void freeBranches(t_rameau *r);
 //Créer et liberer un arbre de la forêt
 t_arbre_foret createForestTree(int id, float x, float y, int seed);
 void freeForestTree(t_arbre_foret *a);
-int howManyBranchesInLight(double lumiere);
 void growSeason(t_arbre_foret *a, double lumiere);
-void computeLight(t_foret *f);
-double getLight(t_foret *f, t_rameau *r);
 #endif //FORET_ARBRE_FORET_H
