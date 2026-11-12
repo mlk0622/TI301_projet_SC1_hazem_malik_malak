@@ -5,6 +5,7 @@
 
 #include <stdlib.h>
 
+#include "alea.h"
 #include "arbre_foret.h"
 
 /* ---------------------------------------------------------------- code fourni */
@@ -37,6 +38,7 @@ int rowOf(t_foret *f, float y)
 
     return r;
 }
+/* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
 
 t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
     t_foret f;
@@ -82,4 +84,22 @@ void addTreeToGrid(t_foret *f, t_rameau *r) {
 
 
 
-/* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+void plantForest(t_foret *f, int seed, int identique) {
+    if (f == NULL) return;
+    f->seed = seed;
+    f->saison = 0;
+    for (int i = 0; i < f->K; i++) {
+        float x = (float)i * (float)f->E + ((float)f->E / 2.0f);
+        f->arbres[i] = createForestTree(i, x, 1.0f, seed);
+    }
+    randomInit((uint64_t)seed);
+    for (int i = 0; i < f->K; i++) {
+        if (!identique) {
+            float y = (float)randomBetween(0.5, 1.5);
+            f->arbres[i].step.arbre.pied->y = y;
+            f->arbres[i].step.arbre.pied->longueur = y;
+            f->arbres[i].cime = y;
+        }
+        addBranchToGrid(f, f->arbres[i].step.arbre.pied);
+    }
+}

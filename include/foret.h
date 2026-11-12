@@ -38,6 +38,7 @@ int rowOf(t_foret *f, float y);
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 t_foret createForest(int K, int E, int HMAX, float A, int P_max);
 void freeForest(t_foret *f);
+void plantForest(t_foret *f, int seed, int identique);
 
 void addBranchToGrid(t_foret *f, t_rameau *r);
 void addTreeToGrid(t_foret *f, t_rameau *r);
