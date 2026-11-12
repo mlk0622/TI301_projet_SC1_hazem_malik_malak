@@ -28,5 +28,5 @@ void freeBranches(t_rameau *r);
 //Créer et liberer un arbre de la forêt
 t_arbre_foret createForestTree(int id, float x, float y, int seed);
 void freeForestTree(t_arbre_foret *a);
-
+int howManyBranchesInLight(double lumiere);
 #endif //FORET_ARBRE_FORET_H

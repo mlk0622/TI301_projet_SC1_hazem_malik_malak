@@ -96,3 +96,16 @@ void freeForestTree(t_arbre_foret *a) {
     freeBranches(a->step.arbre.pied);
     a->step.arbre.pied = NULL;
 }
+
+int howManyBranchesInLight(double lumiere) {
+    if (lumiere >= 0.7) {
+        float table[3] = {70.0f, 25.0f, 5.0f};
+        return drawFromTable(table, 3) + 1;
+    } else if (lumiere >= 0.4) {
+        float table[3] = {85.0f, 15.0f, 0.0f};
+        return drawFromTable(table, 3) + 1;
+    } else {
+        float table[3] = {100.0f, 0.0f, 0.0f};
+        return drawFromTable(table, 3) + 1;
+    }
+}
