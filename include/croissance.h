@@ -15,6 +15,7 @@
  */
 int canGrow(float);
 int howManyBranches(float p1, float p2);
+float clampDirection(float dir);
 void growBud(t_arbre *a, t_rameau *b, int n, int saison);
 void growTree(t_arbre *arbre, int nb_saisons);
 #endif //FICHIERS_FOURNIS_CROISSANCE_H

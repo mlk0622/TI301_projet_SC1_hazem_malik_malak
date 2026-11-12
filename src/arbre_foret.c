@@ -2,6 +2,9 @@
 
 #include "arbre_foret.h"
 #include "arbre.h"
+#include "croissance_lumiere.h"
+#include "croissance.h"
+#include "alea.h"
 #include <stdlib.h>
 
 int countBranches(t_rameau *r) {
