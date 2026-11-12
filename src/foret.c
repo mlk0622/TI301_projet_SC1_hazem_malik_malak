@@ -82,16 +82,6 @@ void addTreeToGrid(t_foret *f, t_rameau *r) {
     for (int i = 0; i < r->nb_fils; i++) addTreeToGrid(f, r->p_fils[i]);
 }
 
-float computeTop(t_rameau *r) {
-    if (r == NULL) return 0.0f;
-    float ymax = r->y;
-    for (int i = 0; i < r->nb_fils; i++) {
-        float y = computeTop(r->p_fils[i]);
-        if (y > ymax) ymax = y;
-    }
-    return ymax;
-}
-
 void plantForest(t_foret *f, int seed, int identique) {
     if (f == NULL) return;
     f->seed = seed;

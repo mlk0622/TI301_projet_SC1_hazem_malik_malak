@@ -14,6 +14,7 @@ typedef struct s_arbre_foret {
     float xmin, xmax;   // positions x minimale et maximale des extrémités de ses rameaux
     int nb_bourgeons;   // nombre de bourgeons (le nombre d'éléments de la file)
     int tronque;        // 1 si l'arbre a atteint P_max rameaux : il ne pousse plus
+    int saison;         // saison courante de l'arbre
 } t_arbre_foret;
 
 //Fonctions récursives de mesure
