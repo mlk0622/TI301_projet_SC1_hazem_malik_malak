@@ -2,7 +2,8 @@
 
 #ifndef FORET_FORET_H
 #define FORET_FORET_H
-#include "arbre_foret.h"
+
+/* ---------------------------------------------------------------- à compléter : la structure t_foret, ici, avant le code fourni */
 
 typedef struct s_foret {
     int K, E, C, HMAX;
@@ -32,5 +33,7 @@ int columnOf(t_foret *f, float x);
 int rowOf(t_foret *f, float y);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+t_foret createForest(int K, int E, int HMAX, float A, int P_max);
+void freeForest(t_foret *f);
 
 #endif //FORET_FORET_H

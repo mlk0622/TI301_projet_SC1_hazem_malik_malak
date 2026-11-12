@@ -3,6 +3,10 @@
 #include <math.h>
 #include "foret.h"
 
+#include <stdlib.h>
+
+#include "arbre_foret.h"
+
 /* ---------------------------------------------------------------- code fourni */
 
 int columnOf(t_foret *f, float x)
@@ -32,6 +36,37 @@ int rowOf(t_foret *f, float y)
     }
 
     return r;
+}
+
+t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
+    t_foret f;
+    f.K = K; f.E = E; f.C = K * E; f.HMAX = HMAX; f.A = A; f.P_max = P_max;
+    f.seed = 0; f.saison = 0;
+    f.arbres = (t_arbre_foret *)malloc(K * sizeof(t_arbre_foret));
+    f.occupation = (int **)malloc(HMAX * sizeof(int *));
+    f.lumiere = (double **)malloc(HMAX * sizeof(double *));
+    for (int r = 0; r < HMAX; r++) {
+        f.occupation[r] = (int *)calloc(f.C, sizeof(int));
+        f.lumiere[r] = (double *)malloc(f.C * sizeof(double));
+        for (int c = 0; c < f.C; c++) f.lumiere[r][c] = 1.0;
+    }
+    return f;
+}
+
+void freeForest(t_foret *f) {
+    if (f == NULL) return;
+    if (f->arbres != NULL) {
+        for (int i = 0; i < f->K; i++) freeForestTree(&(f->arbres[i]));
+        free(f->arbres);
+    }
+    if (f->occupation != NULL) {
+        for (int r = 0; r < f->HMAX; r++) free(f->occupation[r]);
+        free(f->occupation);
+    }
+    if (f->lumiere != NULL) {
+        for (int r = 0; r < f->HMAX; r++) free(f->lumiere[r]);
+        free(f->lumiere);
+    }
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
