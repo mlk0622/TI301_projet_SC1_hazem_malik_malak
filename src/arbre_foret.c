@@ -109,3 +109,46 @@ int howManyBranchesInLight(double lumiere) {
         return drawFromTable(table, 3) + 1;
     }
 }
+void growSeason(t_arbre_foret *a, double lumiere) {
+    if (a == NULL || a->tronque) return;
+    t_queue g = createEmptyQueue();
+    int saison = a->hauteur + 1;
+
+    while (!isEmptyQueue(a->step.queue)) {
+        t_rameau *b = dequeue(&(a->step.queue));
+        if (canGrowInLight(lumiere)) {
+            int n = howManyBranchesInLight(lumiere);
+            b->p_fils = (t_rameau **)malloc(n * sizeof(t_rameau *));
+            b->nb_fils = (unsigned char)n;
+
+            for (int i = 0; i < n; i++) {
+                float dir;
+                if (i == 0) {
+                    dir = clampDirection((float)(b->dir + randomBetween(-10.0, 10.0)));
+                } else {
+                    int cote = randomInt(2);
+                    double angle = randomBetween(30.0, 60.0);
+                    dir = clampDirection((float)(cote == 0 ? b->dir - angle : b->dir + angle));
+                }
+
+                double u = randomBetween(0.7, 1.3);
+                float lg = (float)((0.5 + 0.5 * lumiere) * u);
+
+                t_rameau *fils = growBranch(&(a->step.arbre), b, saison, dir, lg);
+                b->p_fils[i] = fils;
+
+                if (fils->gen > a->hauteur) a->hauteur = fils->gen;
+                if (fils->y > a->cime) a->cime = fils->y;
+                if (fils->x < a->xmin) a->xmin = fils->x;
+                if (fils->x > a->xmax) a->xmax = fils->x;
+
+                enqueue(&g, fils);
+            }
+            b->etat = BOIS;
+            a->nb_bourgeons += (n - 1);
+        } else {
+            enqueue(&g, b);
+        }
+    }
+    a->step.queue = g;
+}

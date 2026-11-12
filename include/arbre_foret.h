@@ -29,4 +29,5 @@ void freeBranches(t_rameau *r);
 t_arbre_foret createForestTree(int id, float x, float y, int seed);
 void freeForestTree(t_arbre_foret *a);
 int howManyBranchesInLight(double lumiere);
+void growSeason(t_arbre_foret *a, double lumiere);
 #endif //FORET_ARBRE_FORET_H
