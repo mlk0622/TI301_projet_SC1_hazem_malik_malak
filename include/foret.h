@@ -2,8 +2,16 @@
 
 #ifndef FORET_FORET_H
 #define FORET_FORET_H
+#include "arbre_foret.h"
 
-/* ---------------------------------------------------------------- à compléter : la structure t_foret, ici, avant le code fourni */
+typedef struct s_foret {
+    int K, E, C, HMAX;
+    float A;
+    int P_max, seed, saison;
+    t_arbre_foret *arbres;
+    int **occupation;
+    double **lumiere;
+} t_foret;
 
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
 
