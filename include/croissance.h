@@ -13,6 +13,7 @@
  * @param float : probabilité de pousse, en % (ex : 95 en pleine lumière)
  * @return 1 si le bourgeon pousse, 0 sinon
  */
+float clampDirection(float dir);
 int canGrow(float);
 int howManyBranches(float p1, float p2);
 float clampDirection(float dir);
