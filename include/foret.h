@@ -10,7 +10,7 @@
 
 typedef struct s_foret {
     int K, E, C, HMAX;
-    float A;
+    double A;
     int P_max, seed, saison;
     t_arbre_foret *arbres;
     int **occupation;
@@ -36,7 +36,7 @@ int columnOf(t_foret *f, float x);
 int rowOf(t_foret *f, float y);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
-t_foret createForest(int K, int E, int HMAX, float A, int P_max);
+t_foret createForest(int K, int E, int HMAX, double A, int P_max);
 void freeForest(t_foret *f);
 void plantForest(t_foret *f, int seed, int identique);
 

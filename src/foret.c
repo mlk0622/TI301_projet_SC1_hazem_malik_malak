@@ -40,7 +40,7 @@ int rowOf(t_foret *f, float y)
 }
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
 
-t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
+t_foret createForest(int K, int E, int HMAX, double A, int P_max) {
     t_foret f;
     f.K = K; f.E = E; f.C = K * E; f.HMAX = HMAX; f.A = A; f.P_max = P_max;
     f.seed = 0; f.saison = 0;
