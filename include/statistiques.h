@@ -88,3 +88,4 @@ void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, con
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 
 #endif //FORET_STATISTIQUES_H
+int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *p_largeur);

@@ -299,3 +299,63 @@ void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, con
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *p_largeur)
+{
+    int *effectifs = calloc(nb_classes, sizeof(int));
+    double min, max, largeur;
+
+    if (effectifs == NULL)
+    {
+        printf("CRITICAL ERROR : cannot allocate histogram\n");
+        exit(-1);
+    }
+
+    if (n <= 0)
+    {
+        *p_min = 0.0;
+        *p_largeur = 0.0;
+        return effectifs;
+    }
+
+    min = v[0];
+    max = v[0];
+    for (int i = 1; i < n; i++)
+    {
+        if (v[i] < min)
+        {
+            min = v[i];
+        }
+        if (v[i] > max)
+        {
+            max = v[i];
+        }
+    }
+
+    largeur = (max - min) / nb_classes;
+    *p_min = min;
+    *p_largeur = largeur;
+
+    if (largeur == 0.0)
+    {
+        effectifs[0] = n;
+    }
+    else
+    {
+        for (int i = 0; i < n; i++)
+        {
+            int classe = (int) floor((v[i] - min) / largeur);
+
+            if (classe >= nb_classes)
+            {
+                classe = nb_classes - 1;
+            }
+            else if (classe < 0)
+            {
+                classe = 0;
+            }
+            effectifs[classe]++;
+        }
+    }
+
+    return effectifs;
+}
