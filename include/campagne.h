@@ -17,3 +17,5 @@ typedef struct s_campagne
     int identique;
     char sortie[LONGUEUR_NOM];
 } t_campagne;
+
+t_campagne createCampaign(void);
