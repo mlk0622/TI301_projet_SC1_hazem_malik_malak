@@ -4,3 +4,16 @@
 #define FORET_CAMPAGNE_H
 
 #endif //FORET_CAMPAGNE_H
+#define H_MAX 160
+#define P_MAX 20000
+#define LONGUEUR_NOM 256
+
+typedef struct s_campagne
+{
+    int K, E, S;
+    double A;
+    int R;
+    int graine;
+    int identique;
+    char sortie[LONGUEUR_NOM];
+} t_campagne;
