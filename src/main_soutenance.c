@@ -12,6 +12,6 @@
 #include "arbres_utils.h"
 
 int main(void) {
-    print(" Soutenance Projet : La forêt et la lumière \n");
-    print(" Groupe 5 : Hazem, Malik, Malak \n");
+    printf(" Soutenance Projet : La forêt et la lumière \n");
+    printf(" Groupe 5 : Hazem, Malik, Malak \n");
 }
