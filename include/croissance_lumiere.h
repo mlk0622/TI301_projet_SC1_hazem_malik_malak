@@ -21,6 +21,12 @@ int drawFromTable(float pourcentages[], int n);
 int canGrowInLight(double lumiere);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+
+/***
+ * @brief tire au hasard le nombre de nouveaux rameaux (1, 2 ou 3) selon la lumière reçue
+ * @param lumiere : lumière reçue par le bourgeon, entre 0 et 1
+ * @return 1, 2 ou 3
+ */
 int howManyBranchesInLight(double lumiere);
 
 #endif //FORET_CROISSANCE_LUMIERE_H

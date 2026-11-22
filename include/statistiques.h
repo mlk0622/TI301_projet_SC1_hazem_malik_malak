@@ -87,7 +87,24 @@ void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, con
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
 
+/***
+ * @brief calcule l'histogramme de n valeurs réparties en nb_classes classes de même largeur
+ * @param v : tableau de valeurs
+ * @param n : nombre de valeurs
+ * @param nb_classes : nombre de classes
+ * @param p_min : reçoit le minimum des valeurs
+ * @param p_largeur : reçoit la largeur d'une classe
+ * @return tableau dynamique des effectifs par classe (à libérer avec free)
+ */
 int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *p_largeur);
+
+/***
+ * @brief affiche l'histogramme dans le terminal avec des barres de '#' (50 max)
+ * @param effectifs : effectif de chaque classe
+ * @param nb_classes : nombre de classes
+ * @param min : borne inférieure de la première classe
+ * @param largeur : largeur d'une classe
+ */
 void displayHistogram(int effectifs[], int nb_classes, double min, double largeur);
 
 #endif //FORET_STATISTIQUES_H
