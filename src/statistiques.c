@@ -359,3 +359,36 @@ int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *
 
     return effectifs;
 }
+
+void displayHistogram(int effectifs[], int nb_classes, double min, double largeur)
+{
+    int max_eff = 0;
+
+    for (int i = 0; i < nb_classes; i++)
+    {
+        if (effectifs[i] > max_eff)
+        {
+            max_eff = effectifs[i];
+        }
+    }
+
+    for (int i = 0; i < nb_classes; i++)
+    {
+        double borne_inf = min + i * largeur;
+        double borne_sup = min + (i + 1) * largeur;
+        char fin = (i == nb_classes - 1) ? ']' : '[';
+        int nb_dieses = 0;
+
+        if (max_eff > 0)
+        {
+            nb_dieses = (int) round((double) effectifs[i] * 50.0 / max_eff);
+        }
+
+        printf("[%8.3f ; %8.3f%c %5d ", borne_inf, borne_sup, fin, effectifs[i]);
+        for (int j = 0; j < nb_dieses; j++)
+        {
+            putchar('#');
+        }
+        putchar('\n');
+    }
+}
