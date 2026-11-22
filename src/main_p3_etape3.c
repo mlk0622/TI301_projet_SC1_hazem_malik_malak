@@ -2,7 +2,6 @@
    usage : p3_etape_3 fichier colonne [nombre_de_classes [fichier_svg]]
    exemple : p3_etape_3 output/C1_arbres.csv cime 24 output/C1_cime.svg */
 
-#include "statistiques.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "statistiques.h"

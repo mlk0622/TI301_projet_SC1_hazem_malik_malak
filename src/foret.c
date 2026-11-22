@@ -123,9 +123,12 @@ void simulateForest(t_foret *f, int nbSaisons) {
         if (f == NULL) return;
         for (int s = 1; s <= nbSaisons; s++) {
             computeLight(f);
+            f->saison++;
+            int saison = f->saison;
             for (int k = 0; k < f->K; k++) {
                 t_arbre_foret *a = &(f->arbres[k]);
                 if (a->tronque) continue;
+                a->saison = saison;
                 t_queue g = createEmptyQueue();
                 while (!isEmptyQueue(a->step.queue)) {
                     t_rameau *b = dequeue(&(a->step.queue));
@@ -145,7 +148,7 @@ void simulateForest(t_foret *f, int nbSaisons) {
                             }
                             double u = randomBetween(0.7, 1.3);
                             float lg = (float)((0.5 + 0.5 * L) * u);
-                            t_rameau *fils = growBranch(&(a->step.arbre), b, s, dir, lg);
+                            t_rameau *fils = growBranch(&(a->step.arbre), b, saison, dir, lg);
                             b->p_fils[i] = fils;
                             if (fils->gen > a->hauteur) a->hauteur = fils->gen;
                             if (fils->y > a->cime) a->cime = fils->y;
@@ -163,7 +166,6 @@ void simulateForest(t_foret *f, int nbSaisons) {
                 a->step.queue = g;
                 if (a->step.arbre.nb_rameaux >= f->P_max) a->tronque = 1;
             }
-            f->saison++;
         }
         computeLight(f);
     }
