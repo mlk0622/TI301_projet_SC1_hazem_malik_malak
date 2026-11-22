@@ -19,3 +19,5 @@ typedef struct s_campagne
 } t_campagne;
 
 t_campagne createCampaign(void);
+
+int runCampaign(t_campagne c);
