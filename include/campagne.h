@@ -3,7 +3,6 @@
 #ifndef FORET_CAMPAGNE_H
 #define FORET_CAMPAGNE_H
 
-#endif //FORET_CAMPAGNE_H
 #define H_MAX 160
 #define P_MAX 20000
 #define LONGUEUR_NOM 256
@@ -21,3 +20,5 @@ typedef struct s_campagne
 t_campagne createCampaign(void);
 
 int runCampaign(t_campagne c);
+
+#endif //FORET_CAMPAGNE_H
